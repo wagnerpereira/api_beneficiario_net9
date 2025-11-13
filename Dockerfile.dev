@@ -1,0 +1,20 @@
+# Development Dockerfile com hot reload
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS dev
+WORKDIR /app
+
+# Copy csproj and restore
+COPY ["src/Api.Beneficiario/Api.Beneficiario.csproj", "Api.Beneficiario/"]
+RUN dotnet restore "Api.Beneficiario/Api.Beneficiario.csproj"
+
+# Copy everything
+COPY src/Api.Beneficiario/. Api.Beneficiario/
+
+WORKDIR /app/Api.Beneficiario
+
+EXPOSE 5000
+
+ENV ASPNETCORE_URLS=http://+:5000
+ENV ASPNETCORE_ENVIRONMENT=Development
+
+# Use dotnet watch for hot reload
+CMD ["dotnet", "watch", "run", "--no-launch-profile"]
